@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciri AI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(304deg, rgba(195, 34, 184, 1) 0%, rgba(222, 158, 20, 1) 100%);
+      font-family: 'Edu VIC WA NT Hand Pre', cursive;
+    }
+
+    .ho {
+      font-size: xx-large;
+      filter: blur(1px);
+      margin-left: 90px;
+      display: inline;
+      margin-right: 1250px;
+    }
+
+    .ro {
+      color: #555;
+      font-size: 3.5em;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .fo {
+      color: #007BFF;
+      font-size: 3.5em;
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .lo {
+      text-align: center;
+      color: #fff;
+      font-size: 1.5em;
+      margin-top: 20px;
+      padding: 10px;
+    }
+
+    .go {
+      margin-left: 35%;
+      display: inline-block;
+      color: #ccc;
+    }
+
+    .uj {
+      color: black;
+      background: linear-gradient(195deg, rgba(19, 34, 184, 1) 50%, rgba(222, 15, 20, 1) 100%);
+      padding: 5px;
+      border-radius: 5px;
+      font-family: 'Edu VIC WA NT Hand Pre', cursive;
+      display: inline;
+    }
+
+    .bod {
+      width: 150px;
+      height: 300px;
+      padding: 5px;
+      margin: 20px;
+      transition: transform 0.9s ease, filter 0.9s ease;
+    }
+
+    .fok {
+      margin-left: 20px; 
+      margin-top: 100px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .boi {
+      margin-left: 50px;
+      margin-top: 80px;
+      font-family: 'Edu VIC WA NT Hand Pre', cursive;
+      display: inline;
+      text-align: center;
+    }
+
+    .fv {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .fm {
+      padding: 10px;
+      margin-left: 40px;
+      text-decoration: none;
+      display: inline-block;
+      cursor: progress;
+      color: rgb(173, 211, 5);
+    }
+
+    ul {
+      margin-left: 850px;
+      display: inline-block;
+    }
+
+    .fm:hover {
+      color: darkgoldenrod;
+      font-style: italic;
+    }
+
+    .bod:hover {
+      transform: scale(1.2);
+      filter: blur(5px);
+    }
+
+    .uj:hover {
+      background: linear-gradient(90deg, rgba(131, 58, 180, 1) 0%, rgba(253, 29, 29, 1) 50%, rgba(252, 176, 69, 1) 100%);
+      color: black;
+      font-weight: bold;
+    }
+
+    input[type="text"] {
+      width: 1200px;
+      padding: 20px;
+      margin: 20px;
+      margin-left: 90px;
+      display: inline-block;
+      font-size: 1.2em;
+      border-radius: 5px;
+      border: 3px solid #ccc;
+    }
+
+    .jo {
+      padding: 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    .ro.fo.lo:hover{
+        font-style: italic;
+
+
+    }
+    .img img{
+      width: 30px;
+      height: 30px;
+      border-radius: 50%px;
+      display: none;
+      
+    }
+    .img{
+      border-radius: 50%;
+
+    }
+     header {
+      position: relative;
+      display: none;
+      padding: 10px;
+    }
+    .menu-button {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 8px 12px;
+      background-color: #007bff;
+      border: none;
+      cursor: pointer;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 10px;
+      margin: 0;
+      padding: 6px 0;
+      background-color: white;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      list-style: none;
+    }
+    .dropdown-menu li {
+      padding: 6px 20px;
+      white-space: nowrap;
+    }
+    .dropdown-menu li:hover {
+      background-color: #f0f0f0;
+    }
+    .menu-button:hover + .dropdown-menu,
+    .dropdown-menu:hover {
+      display: block;
+    }
+    
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .ho {
+        font-size: large;
+        text-align: center;
+        margin: 10px;
+        display: inline;
+        
+      }
+
+      ul {
+        padding: 10px;
+        text-align: center;
+        display: none;
+        margin-left: 55%;
+      }
+
+      .fm {
+        display: block;
+        margin: 10px auto;
+        margin-left: 75%;
+      }
+
+      .ro, .fo {
+        font-size: 2em;
+        padding: 0 10px;
+      }
+
+      .lo {
+        font-size: 1.2em;
+        padding: 0 15px;
+        text-align: center;
+      }
+
+      input[type="text"] {
+        width: 90%;
+        padding: 15px;
+        font-size: 1em;
+        margin: 15px auto;
+        display: block;
+      }
+
+      .jo {
+        width: 90%;
+        margin: 10px auto;
+        display: block;
+      }
+
+      .go {
+        margin: 10px auto;
+        display: block;
+        text-align: center;
+      }
+
+      .boi {
+        margin: 20px;
+        text-align: center;
+      }
+
+      .fok {
+        margin: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+
+      .bod {
+        width: 100%;
+        height: auto;
+        margin: 5px 0;
+      }
+      .img img{
+          margin-top: 10%;
+          display: inline;
+        }
+        .img{
+          margin-left: 270%;
+          
+        }
+        .menu-button{
+          margin-left: 1280%;
+        }
+        .dropdown-menu{
+          margin-left: 5px;
+        }
+         header {
+      position: relative;
+      display: inline;
+      padding: 10px;
+    }
+    .menu-button {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 8px 12px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 200px;
+      margin: 0;
+      padding: 6px 0;
+      background-color: white;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      list-style: none;
+    }
+    .dropdown-menu li {
+      padding: 6px 20px;
+      white-space: nowrap;
+    }
+    .dropdown-menu li:hover {
+      background-color: #f0f0f0;
+    }
+    .menu-button:hover + .dropdown-menu,
+    .dropdown-menu:hover {
+      display: block;
+    }
+    .dropdown-menu li a{
+      text-decoration: none;
+    }
+      }
+    
+  </style>  
+</head>
+<body>
+  <div class="fv">
+    <h3 class="ho">Ciri AI</h3>
+    <header>
+    <button class="menu-button"><img style="width: 40px; height: 40px; border-radius: 50%;" src="three.png" alt="three"></button>
+    <ul class="dropdown-menu">
+      <li><a href="feature.html">Features</a></li>
+      <li><a href="Suggession.html">Suggestions</a></li>
+      <li><a href="marketing.html">Marketing</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+    </ul>
+  </header>
+     <ul>
+      <a class="fm" href="feature.html" target="_blank"><h3>Feature</h3></a>
+      <a class="fm" href="Suggession.html" target="_blank"><h3>Suggession</h3></a>
+      <a class="fm" href="marketing.html" target="_blank"><h3>Marketing</h3></a>
+      <a class="fm" href="aboutus.html" target="_blank"><h3>About us</h3></a>
+    </ul>
+  </div>
+
+  <h1 class="ro">Evaluate Your Experience with</h1>
+  <h1 class="fo"><strong>Best AI Image Generator</strong></h1>
+
+  <h3 class="lo">Your One-Stop Solution for Content Creation, Audio Generation,<br>Image Crafting, & AI Chatbot Development.</h3>
+
+  <input type="text" placeholder="Astronaut riding a horse on Mars, HD">
+  <button class="jo">Generate</button>
+
+  <div class="boi">
+    <h3 class="go">Popular Tag:</h3>
+    <button class="uj">Creative</button>
+    <button class="uj">Sports</button>
+    <button class="uj">Animation</button>
+    <button class="uj">Fantasy</button>
+  </div>
+
+  <div class="fok">
+    <img class="bod" src="https://img.freepik.com/premium-vector/vector-young-man-anime-style-character-vector-illustration-design-manga-anime-boy_147933-12445.jpg?semt=ais_hybrid&w=740" alt="anime1">
+    <img class="bod" src="https://m.media-amazon.com/images/I/61g6qHR0qcL.jpg" alt="anime2">
+    <img class="bod" src="https://m.media-amazon.com/images/I/61KBNVEfxcL._AC_UF1000,1000_QL80_.jpg" alt="anime3">
+    <img class="bod" src="https://i.pinimg.com/236x/74/7c/5c/747c5c9d6727452611d6d7a8abdfcecf.jpg" alt="anime4">
+    <img class="bod" src="https://img.freepik.com/premium-vector/vector-young-man-animestyle-character-vector-illustration-design-manga-anime-boy_147933-12515.jpg?semt=ais_hybrid&w=740" alt="anime5">
+    <img class="bod" src="https://r1.ilikewallpaper.net/iphone-12-pro-max-wallpapers/download-109660/Levi-Ackermann-Red-moon.jpg" alt="anime6">
+    <img class="bod" src="https://m.media-amazon.com/images/I/81PLxg2yTtL.png" alt="anime7">
+  </div>
+</body>
+</html>
